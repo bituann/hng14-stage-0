@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import tools.jackson.databind.ObjectMapper;
 
 import java.time.LocalDateTime;
+import java.time.ZonedDateTime;
 import java.util.Map;
 
 @Data
@@ -21,5 +22,5 @@ public class ApiResult {
     private final int sampleSize;
     @JsonProperty("is_confident")
     private final boolean isConfident;
-    private final LocalDateTime processedAt;
+    private final ZonedDateTime processedAt;
 }

@@ -12,6 +12,8 @@ import org.springframework.web.client.RestClient;
 
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
+import java.time.ZonedDateTime;
+import java.time.temporal.ChronoUnit;
 
 @Service
 public class GenderizeApiService {
@@ -44,7 +46,7 @@ public class GenderizeApiService {
                 .probability(response.getBody().getProbability())
                 .sampleSize(response.getBody().getCount())
                 .isConfident(response.getBody().getProbability() >= 0.7 && response.getBody().getCount() >= 100)
-                .processedAt(LocalDateTime.now(ZoneOffset.UTC))
+                .processedAt(ZonedDateTime.now(ZoneOffset.UTC).truncatedTo(ChronoUnit.SECONDS))
                 .build();
     }
 }
