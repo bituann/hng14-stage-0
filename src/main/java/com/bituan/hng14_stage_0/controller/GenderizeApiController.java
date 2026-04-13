@@ -21,8 +21,6 @@ public class GenderizeApiController {
     public ResponseEntity<ApiResponse> classifyName (@RequestParam String name) {
 
         ApiResponse result = new ApiResponse("success", genderizeApiService.classifyName(name));
-
-        System.out.println("Result: " + result.getData());
         return new ResponseEntity<>(result, HttpStatus.OK);
     }
 }
